@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 1: prelaciones
-%  Nombre:
-%  Carnet:
+%  Nombre: Alejandro Villamizar
+%  Carnet: 2210439
 % =====================================================================
 :- encoding(utf8).
 :- dynamic prela/2.     % para que las pruebas puedan agregar un ciclo
@@ -28,6 +28,9 @@ prela(ci3725, ci4721).
 % ------------------------------------------------- tus predicados
 
 % prelacion_total(?A, ?B)
+% Verdadero si la materia A prela directa o indirectamente a la materia B.
+prelacion_total(A, B) :- prela(A, B).
+prelacion_total(A, B) :- prela(A, C), prelacion_total(C, B).
 
 % cadena(?A, ?B, ?Camino)
 
