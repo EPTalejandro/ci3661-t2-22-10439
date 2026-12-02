@@ -1,0 +1,27 @@
+Utilice gemini web para investigacion y entendimiento del lenguaje prolog, sumado a debuging como un caso donde al escribir "materia" y no "Materia"
+se tomaba como atomo y no como variable para construir la cadena
+
+----------------------1.c------------------ 
+
+a)al añadir la prelacion "prela(ci4721, ma1111)." se crea un bucle infinito, haciendo que el arbol recursivo
+no tenga fin, podemos seguir presionando ";" infinitamente y no vamos a terminar, puesto que al correr "prelacion_total(ma1111, X)" prolog va a ir preguntando a quien prela ma1111 y al llegar 
+a ci4721 tenemos que este prela a ma1111, por tanto se termina creando un bucle que impide al programa retornar falso para terminar la consulta
+luego con "prelacion_total(ci3661, ma1111)" obtenemos false por que ci3661 no prela a nadie
+
+b) al cambiar el orden de las clausulas de "prelacion_total" la pc explota y se queda sin memoria aqui el error 
+
+"?- prelacion_total(ma1111, X).
+ERROR: Stack limit (1.0Gb) exceeded
+ERROR:   Stack sizes: local: 1.0Gb, global: 42.1Mb, trail: 7.0Mb
+ERROR:   Stack depth: 5,515,434, last-call: 0%, Choice points: 6,434,663
+ERROR:   Possible non-terminating recursion:
+ERROR:     [5,515,433] user:prelacion_total(ci4721, _11035408)
+ERROR:     [5,515,432] user:prelacion_total(ci3725, _11035428)"
+
+este error ocurre por que al invertir el orden vamos a hacer el caso recursivo hasta que este falle, una vez falle es que vamos a llegar al caso base
+pero como tenemos un ciclo el programa nunca va a llegar a una respuesta y va a terminar llamandose muchas veces llegando a tener
+"6.434.663" puntos de decision, osea se crearon muchisimas ramas y ninguna llego a un resultado.a diferencia del lazy loading original que llega a resultados
+y nos los va mostrando aun sin tener fin
+
+al cambiar el orden de los objetivos de la clausula recursiva se tiene que "prelacion_total(ci3661, ma1111)" va a explotar por que va a seguir buscando
+caminos que puedan prelar a ma1111 antes de comprobar que alguna prelacion falla y poder obtener el false
