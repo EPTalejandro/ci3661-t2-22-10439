@@ -47,8 +47,15 @@ requisitos(ci2525, [ma1111]).
 % ------------------------------------------------- Problema 2
 
 % profesor_de(?Profesor, ?Estudiante)
+% Verdadero si Profesor dicta alguna materia que cursa/curso Estudiante.
+profesor_de(A,B) :- dicta(A,X),cursa(B,X).
 
 % aprobado(?Estudiante, ?Materia)
+% retorna verdadero si un estudiante aprobo la materia pasada
+aprobado(E,M) :- cursa(E,M),aprobo(E,M,_).
+
+%verifica si la nota de un estudiante en una amteria es mayor a 50
+aprobo(E,M,C) :- nota(E,M,C), C>=50.
 
 % aplazado(?Estudiante)
 
