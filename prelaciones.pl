@@ -47,9 +47,11 @@ no_miembro(X,[Y|Resto]) :- X \== Y,no_miembro(X,Resto).
 
 % cadena_segura(+A, ?B, ?Camino)
 % retorna los posibles caminos de prelacion desde A hasta B, pero esta funcion no explota de encontrarse con un ciclo
+
 cadena_segura(A,B,Camino) :- cadena_segura_remix(A,B,[A],Camino).
 
 % cadena_segura_remix(?A,?B,+Visitados,?Camino)
 % Camino es una ruta sin materias repetidas desde A hasta B que no pasa por ninguna materia de Visitados.
+
 cadena_segura_remix(A,B,Visitados,[A,B]) :- prela(A,B),no_miembro(B,Visitados).
 cadena_segura_remix(A,B,Visitados,[A|Materias]) :- prela(A,C),no_miembro(C,Visitados),cadena_segura_remix(C,B,[C|Visitados],Materias).
