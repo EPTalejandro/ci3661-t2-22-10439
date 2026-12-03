@@ -58,8 +58,12 @@ aprobado(E,M) :- cursa(E,M),aprobo(E,M,_).
 aprobo(E,M,C) :- nota(E,M,C), C>=50.
 
 % aplazado(?Estudiante)
+% retorna verdadero si el estudiante a aplazado alguna materia, no importa si tambien ha pasado
+aplazado(E) :- cursa(E,X),nota(E,X,C), C< 50.
 
 % aprobo_todas(?Estudiante, +Materias)
+aprobo_todas(_,[]).
+aprobo_todas(A,[B|Materias]) :- cursa(A,B),aprobado(A,B),aprobo_todas(A,Materias).
 
 % puede_inscribir(?Estudiante, ?Materia)
 

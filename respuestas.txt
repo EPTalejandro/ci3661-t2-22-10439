@@ -25,3 +25,8 @@ y nos los va mostrando aun sin tener fin
 
 al cambiar el orden de los objetivos de la clausula recursiva se tiene que "prelacion_total(ci3661, ma1111)" va a explotar por que va a seguir buscando
 caminos que puedan prelar a ma1111 antes de comprobar que alguna prelacion falla y poder obtener el false
+
+2.c)al correr aplazado con kyoko dos veces obtenemos que se tiene true dos veces, por que ha aplazado dos materias
+esto no es un error, simplemente es como funciona prolog, llego a una rama en la cual obtiene true
+y se detiene, nos importa saber si ha aplazado en general, no cuantas ha aplazado,si usamos ";" solamente
+estamos pidiendo que recorra otras ramas que habian quedado abiertas
