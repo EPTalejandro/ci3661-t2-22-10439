@@ -30,3 +30,8 @@ caminos que puedan prelar a ma1111 antes de comprobar que alguna prelacion falla
 esto no es un error, simplemente es como funciona prolog, llego a una rama en la cual obtiene true
 y se detiene, nos importa saber si ha aplazado en general, no cuantas ha aplazado,si usamos ";" solamente
 estamos pidiendo que recorra otras ramas que habian quedado abiertas
+
+2.e) tiene exito ams de una vez por que prolog va corriendo por materia y cuando se haya que una materia ya fue visto por ambos, retorna true
+pudiendo haber mas materias que compartieron. Si ponemos A\==B al inicio no hay problema siempre y cuando se pasen las variables inicializadas,
+ahora si las pasamos libres va a ocurrir un error, puesto que van a ser diferentes y luego cuando se entre al bucle que comprueba las 
+materias se tendra el error en que A=B violando compretamente el requerimiento de que sean alumnos diferentes 

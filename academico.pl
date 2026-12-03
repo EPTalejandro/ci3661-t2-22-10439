@@ -62,9 +62,14 @@ aprobo(E,M,C) :- nota(E,M,C), C>=50.
 aplazado(E) :- cursa(E,X),nota(E,X,C), C< 50.
 
 % aprobo_todas(?Estudiante, +Materias)
+% retorna verdadero si se pasa una lista de materias la cual el estudiante ya aprobo
 aprobo_todas(_,[]).
-aprobo_todas(A,[B|Materias]) :- cursa(A,B),aprobado(A,B),aprobo_todas(A,Materias).
+aprobo_todas(A,[B|Materias]) :- aprobado(A,B),aprobo_todas(A,Materias).
 
 % puede_inscribir(?Estudiante, ?Materia)
+% retorna verdadero si el estudiante ya aprobo todas las materias que prelan a una dada
+puede_inscribir(E,M) :- requisitos(M,X),aprobo_todas(E,X).
 
 % companeros(?E1, ?E2)
+% dice si dos personas distintas, cursan o cursaron el mismo curso
+companeros(A,B) :- cursa(A,X),cursa(B,X),A\==B.

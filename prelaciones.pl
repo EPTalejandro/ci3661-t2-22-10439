@@ -25,14 +25,14 @@ prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
 
-prela(ci4721, ma1111).
+% prela(ci4721, ma1111).
 
 % ------------------------------------------------- tus predicados
 
 % prelacion_total(?A, ?B)
 % Verdadero si la materia A prela directa o indirectamente a la materia B.
 prelacion_total(A, B) :- prela(A, B).
-prelacion_total(A, B) :- prelacion_total(C, B),prela(A, C). 
+prelacion_total(A, B) :- prela(A, C),prelacion_total(C, B). 
 
 
 % cadena(?A, ?B, ?Camino)
